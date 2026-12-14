@@ -3,297 +3,764 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Zeeshan | Senior Dynamics 365 CRM Consultant</title>
+<meta name="theme-color" content="#102033">
+<title>Muhammad Zeeshan | Senior Dynamics 365 CRM Consultant/Developer</title>
 <meta name="description" content="Portfolio of Muhammad Zeeshan, Senior Microsoft Dynamics 365 CRM Consultant and Power Platform developer based in Rawalpindi, Pakistan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@360;440;520;640&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f5fa; --card:#ffffff; --ink:#13203a; --muted:#51607a; --line:#dbe2ee;
-  --brand:#1b3a8a; --brand-2:#0e8a8c; --warm:#e8a33d; --side:#13203a; --side-ink:#e9eef8;
-  --chip:#e8eefb; --chip-ink:#1b3a8a; --radius:14px;
-  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --bg:#f4f0e8;
+  --surface:#fffdf9;
+  --ink:#14202b;
+  --muted:#5c6a76;
+  --line:#e3dcd0;
+  --navy:#102033;
+  --teal:#0c6e67;
+  --teal-soft:#e4f2f0;
+  --gold:#9a7040;
+  --gold-soft:#f6ecdc;
+  --chip:#eef3f2;
+  --chip-ink:#0e4f4b;
+  --cta:#102033;
+  --cta-ink:#f6f3ed;
+  --header:rgba(244,240,232,.9);
+  --shadow:0 18px 40px rgba(16,32,51,.08);
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",serif;
+  --sans:"Outfit","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0d1526;--card:#16213a;--ink:#e7edf9;--muted:#9fb0cc;--line:#26345a;--brand:#7fa2ff;--brand-2:#4fd0d2;--side:#0a1121;--chip:#1f2d52;--chip-ink:#b9ccff}
+  :root{
+    --bg:#0e151c;
+    --surface:#17212b;
+    --ink:#eef3f7;
+    --muted:#b4c0ca;
+    --line:#2c3a46;
+    --teal:#8fd9d1;
+    --teal-soft:#163330;
+    --gold:#e2b97a;
+    --gold-soft:#2c2418;
+    --chip:#1d2b36;
+    --chip-ink:#d7f4ef;
+    --cta:#e7c48a;
+    --cta-ink:#1a140c;
+    --header:rgba(14,21,28,.9);
+    --shadow:0 18px 40px rgba(0,0,0,.32);
+  }
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-weight:440;
+  background:
+    radial-gradient(900px 420px at 100% -8%, rgba(12,110,103,.09), transparent 58%),
+    radial-gradient(680px 360px at -8% 12%, rgba(154,112,64,.1), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:17px;
+}
+img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
-.layout{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
-
-/* Sidebar */
-aside{background:var(--side);color:var(--side-ink);padding:40px 28px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
-.avatar{width:132px;height:132px;border-radius:50%;border:4px solid var(--warm);background:var(--brand) center/cover;display:grid;place-items:center;font:800 40px var(--head);color:#fff;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-aside h1{font:800 28px/1.15 var(--head)}
-.role{color:#b8c6e4;font-size:15px;margin-top:6px}
-.contact{list-style:none;display:grid;gap:10px;font-size:14.5px}
-.contact a{text-decoration:none;display:flex;gap:10px;align-items:flex-start;color:var(--side-ink);word-break:break-all}
-.contact a:hover{color:var(--warm)}
-.contact svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--warm);fill:none;stroke-width:2}
-nav{border-top:1px solid #2a3a62;padding-top:18px;display:grid;gap:4px}
-nav a{text-decoration:none;padding:7px 10px;border-radius:8px;font-weight:500;font-size:15px;color:#c9d5ee}
-nav a:hover{background:#1d2c52;color:#fff}
-.btn{display:inline-block;text-align:center;background:var(--warm);color:#1b1405;font-weight:600;padding:11px 18px;border-radius:10px;text-decoration:none}
-.btn:hover{filter:brightness(1.07)}
-
-/* Main */
-main{padding:56px clamp(20px,5vw,72px);max-width:1040px}
-section{margin-bottom:60px;scroll-margin-top:24px}
-h2{font:800 30px/1.2 var(--head);margin-bottom:22px;display:flex;align-items:center;gap:14px}
-h2::after{content:"";height:3px;flex:1;background:linear-gradient(90deg,var(--brand-2),transparent);border-radius:3px}
-.hero{background:linear-gradient(135deg,#1b3a8a 0%,#0e8a8c 100%);color:#fff;border-radius:22px;padding:44px clamp(24px,4vw,48px)}
-.hero p.hi{font-weight:500;opacity:.85}
-.hero h2{display:block;font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:8px 0 16px;color:#fff}
-.hero h2::after{display:none}
-.hero p{max-width:62ch;font-size:17px;opacity:.95}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px}
-.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px 16px}
-.stat b{display:block;font:800 26px var(--head)}
-.stat span{font-size:14px;opacity:.9}
-
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.about p+p{margin-top:12px}
-.about p{color:var(--muted);max-width:75ch}
-
-/* Skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.skills .card{border-top:4px solid var(--brand-2)}
-.skills .card:nth-child(2n){border-top-color:var(--brand)}
-.skills .card:nth-child(3n){border-top-color:var(--warm)}
-.skills h3{font:700 18px var(--head);margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--chip);color:var(--chip-ink);font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:999px}
-
-/* Timeline */
-.timeline{position:relative;padding-left:30px;display:grid;gap:22px}
-.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
-.job{position:relative}
-.job::before{content:"";position:absolute;left:-30px;top:26px;width:15px;height:15px;border-radius:50%;background:var(--card);border:4px solid var(--brand-2)}
-.job.now::before{border-color:var(--warm)}
-.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:8px}
-.job h3{font:700 19px var(--head)}
-.job .co{color:var(--brand);font-weight:600;font-size:15px}
-.job .when{font-size:14px;color:var(--muted);font-weight:500;white-space:nowrap}
-.job ul{margin:8px 0 0 18px;color:var(--muted);display:grid;gap:5px;font-size:15.5px}
-.job p{color:var(--muted);font-size:15.5px}
-
-/* Projects */
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
-.proj{display:flex;flex-direction:column;gap:10px}
-.proj .tag{align-self:flex-start;font-size:13px;font-weight:600;color:#fff;background:var(--brand-2);padding:3px 11px;border-radius:6px}
-.proj:nth-child(2) .tag{background:var(--brand)}
-.proj:nth-child(3) .tag{background:#b87a14}
-.proj:nth-child(4) .tag{background:#7a4fc7}
-.proj h3{font:700 19px/1.25 var(--head)}
-.proj ul{margin-left:18px;color:var(--muted);font-size:15px;display:grid;gap:5px}
-
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.edu h3{font:700 18px var(--head)}
-.edu p{color:var(--muted);font-size:15px}
-
-.cta{text-align:center;background:var(--side);color:var(--side-ink);border-radius:22px;padding:44px 24px}
-.cta h2{display:block;color:#fff;margin-bottom:8px}
-.cta h2::after{display:none}
-.cta p{opacity:.85;margin-bottom:20px}
-.cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn.alt{background:transparent;color:#fff;border:2px solid #4a5b88}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 30px}
-
-@media (max-width:900px){
-  .layout{grid-template-columns:1fr}
-  aside{position:static;height:auto;padding:32px 22px}
-  nav{grid-auto-flow:column;overflow-x:auto;grid-auto-columns:max-content}
-  main{padding-top:32px}
+button,a{font-family:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+::selection{background:#d7eeea;color:#102033}
+.skip{
+  position:absolute;left:12px;top:-40px;background:var(--cta);color:var(--cta-ink);
+  padding:8px 12px;border-radius:8px;z-index:50;
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{aside nav,.btn{display:none}.layout{display:block}aside{position:static;height:auto}}
+.skip:focus{top:12px}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+.site-header{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:74px;padding:10px 20px;
+  background:var(--header);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.mark{
+  width:42px;height:42px;flex:none;border-radius:13px;
+  display:grid;place-items:center;
+  background:var(--navy);color:#f6f3ed;
+  font-family:var(--serif);font-weight:680;letter-spacing:-.03em;
+}
+.brand strong{display:block;font-size:.98rem;font-weight:640;letter-spacing:-.02em;line-height:1.15}
+.brand small{display:block;color:var(--muted);font-size:.75rem;font-weight:500;margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:2px}
+.site-nav a{
+  text-decoration:none;color:var(--ink);font-size:.94rem;font-weight:520;
+  padding:8px 12px;border-radius:999px;
+}
+.site-nav a:hover{background:var(--teal-soft)}
+.site-nav a.is-active{color:var(--teal)}
+.nav-cta{
+  background:var(--cta)!important;color:var(--cta-ink)!important;margin-left:8px;
+}
+.nav-cta:hover{filter:brightness(1.08)}
+.menu-btn{
+  display:none;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);padding:0;cursor:pointer;
+}
+.bars{display:grid;gap:5px;width:18px;margin:0 auto}
+.bars i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+  gap:36px;
+  align-items:stretch;
+  padding:8px 0 0 max(20px,calc((100% - 1120px) / 2));
+}
+.hero-copy{
+  width:min(640px,100%);
+  margin-left:auto;
+  padding:54px 36px 48px 0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.kicker{
+  margin:0 0 14px;
+  color:var(--teal);
+  font-size:.78rem;font-weight:640;letter-spacing:.16em;text-transform:uppercase;
+}
+h1{
+  margin:0;
+  font-family:var(--serif);font-weight:560;letter-spacing:-.035em;
+  font-size:clamp(2.35rem,4.5vw,4.25rem);line-height:1.02;
+}
+.lede{margin:18px 0 0;max-width:46ch;color:var(--muted);font-size:1.05rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 18px;border-radius:999px;
+  text-decoration:none;font-weight:640;font-size:.95rem;
+  border:1px solid transparent;
+}
+.btn-primary{background:var(--cta);color:var(--cta-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin-top:28px;max-width:460px;
+}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:14px 12px;min-width:0;
+}
+.stat b{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:680;letter-spacing:-.03em;line-height:1.1}
+.stat span{display:block;margin-top:4px;color:var(--muted);font-size:.82rem;line-height:1.35}
+
+.hero-visual{position:relative;min-height:620px;background:#1a2836}
+.hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.hero-visual figcaption{
+  position:absolute;left:18px;right:18px;bottom:18px;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:14px 16px;border-radius:16px;
+  background:rgba(16,32,51,.78);color:#f7f4ee;
+  backdrop-filter:blur(10px);
+}
+.hero-visual strong{display:block;font-size:.98rem}
+.hero-visual figcaption span,.hero-visual em{font-style:normal;font-size:.82rem;opacity:.82}
+
+.stack{border-block:1px solid var(--line);margin-top:0}
+.stack-row{display:flex;align-items:center;gap:28px;padding:18px 0}
+.stack-label{margin:0;flex:none;font-size:.75rem;font-weight:640;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.stack-row ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0}
+.stack-row li{color:var(--muted);font-size:.84rem;font-weight:640;letter-spacing:.04em;text-transform:uppercase}
+
+main{padding-bottom:28px}
+section{scroll-margin-top:92px;padding:78px 0}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:26px}
+.idx{margin:0;padding-top:.55rem;font-family:var(--serif);color:var(--gold);letter-spacing:.12em;font-size:.95rem;line-height:1}
+.section-head h2{margin:0;font-family:var(--serif);font-weight:560;letter-spacing:-.03em;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.05}
+.section-head p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.about-grid{display:grid;grid-template-columns:1.45fr .8fr;gap:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.prose{padding:28px}
+.prose p{margin:0;color:var(--muted)}
+.prose p+p{margin-top:14px}
+.facts{padding:8px 22px}
+.facts div{padding:16px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts span{display:block;color:var(--gold);font-size:.75rem;font-weight:640;letter-spacing:.12em;text-transform:uppercase}
+.facts strong{display:block;margin-top:4px;font-weight:560;font-size:1.02rem}
+
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.case.featured,.case.wide{grid-column:1 / -1;display:grid;grid-template-columns:1.15fr .85fr}
+.case.wide{grid-template-columns:.9fr 1.1fr}
+.case-media{position:relative;background:#d9d3c8}
+.case-media img{width:100%;height:210px;object-fit:cover}
+.case.featured .case-media,.case.wide .case-media{min-height:280px;height:100%}
+.case.wide .case-media{min-height:240px}
+.case.featured .case-media img,.case.wide .case-media img{position:absolute;inset:0;height:100%}
+.pill{
+  position:absolute;top:14px;left:14px;
+  background:rgba(255,252,248,.94);color:#14202b;
+  border-radius:999px;padding:6px 10px;
+  font-size:.72rem;font-weight:640;letter-spacing:.08em;text-transform:uppercase;
+}
+.case-body{padding:20px 22px 22px}
+.case-kicker{margin:0 0 6px;color:var(--teal);font-size:.78rem;font-weight:640;letter-spacing:.08em;text-transform:uppercase}
+.case h3{margin:0 0 10px;font-family:var(--serif);font-weight:560;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15}
+.case ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.case li{position:relative;padding-left:16px;color:var(--muted);font-size:.96rem}
+.case li::before{
+  content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal);
+}
+
+.timeline{display:grid}
+.job{
+  display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;
+  padding:26px 0;border-top:1px solid var(--line);
+}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{margin:0;color:var(--muted);font-size:.92rem;font-weight:520}
+.now{
+  display:inline-flex;margin-top:8px;padding:3px 8px;border-radius:999px;
+  background:var(--gold-soft);color:var(--gold);font-size:.72rem;font-weight:640;letter-spacing:.08em;text-transform:uppercase;
+}
+.job h3{margin:0;font-family:var(--serif);font-weight:560;font-size:1.35rem;letter-spacing:-.02em}
+.co{margin:4px 0 0;color:var(--teal);font-weight:640}
+.job ul,.job p{margin:12px 0 0;color:var(--muted)}
+.job ul{padding:0;list-style:none;display:grid;gap:7px}
+.job li{position:relative;padding-left:16px}
+.job li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill{padding:20px}
+.skill h3{margin:0 0 12px;font-size:1.05rem;font-weight:640}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);color:var(--chip-ink);border-radius:999px;padding:6px 10px;font-size:.84rem;font-weight:520}
+
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.edu article{padding:22px}
+.edu h3{margin:0 0 6px;font-family:var(--serif);font-weight:560;font-size:1.3rem}
+.edu p{margin:0;color:var(--muted)}
+
+.contact-band{
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(14,124,116,.38), transparent 55%),
+    #102033;
+  color:#f4f7fb;
+  border-radius:28px;
+  padding:40px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+}
+.contact-band h2{margin:0;font-family:var(--serif);font-weight:560;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em;line-height:1.05}
+.contact-band .lede{color:rgba(244,247,251,.82)}
+.contact-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:8px 18px}
+.contact-card a{
+  display:flex;gap:12px;align-items:flex-start;text-decoration:none;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);
+  word-break:break-word;
+}
+.contact-card a:last-child{border-bottom:0}
+.contact-card svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:#e2b97a;fill:none;stroke-width:1.8}
+.contact-card small{display:block;opacity:.65;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.band-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.band-actions .btn-primary{background:#f3e6cf;color:#1a140c}
+.band-actions .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff}
+.band-actions .btn-ghost:hover{border-color:#fff;color:#fff}
+
+footer{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  color:var(--muted);font-size:.9rem;padding:8px 0 36px;
+}
+
+@media (max-width:860px){
+  .menu-btn{display:inline-grid;place-items:center}
+  .site-nav{
+    display:none;position:absolute;top:74px;left:12px;right:12px;
+    flex-direction:column;align-items:stretch;gap:4px;
+    padding:12px;border:1px solid var(--line);border-radius:18px;
+    background:var(--surface);box-shadow:var(--shadow);
+  }
+  .site-nav.is-open{display:flex}
+  .site-nav a{padding:12px 14px}
+  .nav-cta{margin:6px 0 0;text-align:center}
+  .site-header{position:sticky}
+  body.nav-lock{overflow:hidden}
+  .hero{grid-template-columns:1fr;padding-left:0;gap:0}
+  .hero-copy{width:auto;margin:0;padding:36px 20px 8px}
+  .hero-visual{
+    min-height:0;height:440px;margin:18px 20px 0;border-radius:24px;overflow:hidden;
+  }
+  .stats{grid-template-columns:1fr 1fr}
+  .about-grid,.edu,.contact-band,.skills{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr}
+  .case.featured,.case.wide{grid-template-columns:1fr}
+  .case.featured .case-media,.case.wide .case-media{height:auto;min-height:0}
+  .case.featured .case-media img,.case.wide .case-media img{position:static;height:220px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{width:min(1120px,calc(100% - 32px))}
+  section{padding:56px 0}
+  .job{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .stack-row{flex-direction:column;align-items:flex-start;gap:10px}
+  .contact-band{padding:26px 18px;border-radius:22px}
+  .band-actions{display:grid}
+  .hero-actions .btn{flex:1 1 160px}
+  .hero-visual figcaption{align-items:flex-start}
+}
+@media (max-width:420px){
+  .brand small{display:none}
+  .hero-visual figcaption{flex-direction:column}
+  .stats{grid-template-columns:1fr 1fr;gap:8px}
+  .stat{padding:12px 10px}
+  .prose,.skill,.edu article{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bars i{transition:none}
+}
+@media print{
+  .site-header,.hero-actions,.band-actions,.menu-btn{display:none!important}
+  .hero{display:block;padding:0}
+  .hero-visual{height:280px;position:relative}
+  body{background:#fff;color:#000}
+  .case,.panel,.skill{break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<div class="layout">
-
-<aside>
-  <div class="avatar" id="avatar"><img src="photo.jpg" alt="Portrait of Muhammad Zeeshan" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='https://avatars.githubusercontent.com/u/182223343?s=400&u=ae2750b8b558841075e2287aef688523d4e30ed9&v=4'}else{this.remove();document.getElementById('avatar').textContent='MZ'}"></div>
-  <div>
-    <h1>Muhammad Zeeshan</h1>
-    <p class="role">Senior Microsoft Dynamics 365 CRM Consultant &amp; Power Platform Developer</p>
-  </div>
-  <ul class="contact">
-    <li><a href="mailto:muhammadzeeshan084@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>muhammadzeeshan084@gmail.com</a></li>
-    <li><a href="tel:+923495774771"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+92 349 5774771</a></li>
-    <li><a href="https://www.linkedin.com/in/muhammad-zeeshan-23a11a138/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 3c0-2 1.5-3 3-3s2 1 2 3v3"/></svg>linkedin.com/in/muhammad-zeeshan-23a11a138</a></li>
-    <li><a href="#contact"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Rawalpindi, Pakistan</a></li>
-  </ul>
-  <nav aria-label="Sections">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#top">
+    <span class="mark" aria-hidden="true">MZ</span>
+    <span>
+      <strong>Muhammad Zeeshan</strong>
+      <small>Dynamics 365 CRM</small>
+    </span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="sr-only">Open menu</span>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Sections">
     <a href="#about">About</a>
-    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
     <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
     <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+    <a class="nav-cta" href="#contact">Get in touch</a>
   </nav>
-  <a class="btn" href="mailto:muhammadzeeshan084@gmail.com">Get in touch</a>
-</aside>
+</header>
 
-<main>
-  <section class="hero" id="top">
-    <p class="hi">Hello, I'm Muhammad Zeeshan</p>
-    <h2>I build Dynamics 365 CRM solutions that automate how businesses sell and serve.</h2>
-    <p>Senior Dynamics 365 CE consultant with hands-on experience in CRM customization, C# plugins, Power Automate, Dataverse, enterprise integrations and AI-assisted Copilot agents.</p>
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="kicker">Senior consultant · Rawalpindi</p>
+    <h1>Dynamics 365 CRM that helps teams sell and serve.</h1>
+    <p class="lede">I design and build Microsoft Dynamics 365 Customer Engagement: CRM customization, C# plugins, Power Automate, Dataverse, enterprise integrations, and Copilot agents.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:muhammadzeeshan084@gmail.com">Email Muhammad</a>
+      <a class="btn btn-ghost" href="#work">View client work</a>
+    </div>
     <div class="stats">
       <div class="stat"><b>3 years</b><span>in Dynamics 365 CRM</span></div>
       <div class="stat"><b>4+</b><span>major CRM projects</span></div>
       <div class="stat"><b>Copilot</b><span>AI agents for CRM</span></div>
       <div class="stat"><b>Mentor</b><span>to junior consultants</span></div>
     </div>
-  </section>
+  </div>
+  <figure class="hero-visual">
+    <img src="assets/portrait.jpg" alt="Portrait of Muhammad Zeeshan" width="800" height="1000">
+    <figcaption>
+      <div>
+        <strong>Muhammad Zeeshan</strong>
+        <span>Senior Dynamics 365 Consultant</span>
+      </div>
+      <em>Rawalpindi</em>
+    </figcaption>
+  </figure>
+</section>
 
-  <section id="about" class="about">
-    <h2>About me</h2>
-    <div class="card">
-      <p>I am a Microsoft Dynamics 365 CRM developer and consultant with a strong background in CRM customization, Power Platform automation and enterprise integrations. I write server-side plugins in C#, client-side scripts in JavaScript, and connect Dynamics 365 to other systems through the Web API, SSRS and Power Automate.</p>
-      <p>I enjoy turning business requirements into scalable technical solutions: from lead capture and AI-based lead scoring to ERP invoice sync and customer service automation. I work closely with clients and functional consultants, and I mentor junior team members along the way.</p>
+<div class="stack" aria-label="Platforms used with clients">
+  <div class="wrap stack-row">
+    <p class="stack-label">Platforms</p>
+    <ul>
+      <li>Dynamics 365</li>
+      <li>Power Automate</li>
+      <li>Dataverse</li>
+      <li>Copilot Studio</li>
+      <li>SQL Server</li>
+      <li>SSRS</li>
+      <li>Shopify</li>
+      <li>n8n</li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="idx">01</p>
+        <div>
+          <h2>About</h2>
+          <p>A consultant who turns business requirements into CRM systems people can run after go-live.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="panel prose">
+          <p>I am a Microsoft Dynamics 365 CRM developer and consultant with a strong background in CRM customization, Power Platform automation and enterprise integrations. I write server-side plugins in C#, client-side scripts in JavaScript, and connect Dynamics 365 to other systems through the Web API, SSRS and Power Automate.</p>
+          <p>I enjoy turning business requirements into scalable technical solutions: from lead capture and AI-based lead scoring to ERP invoice sync and customer service automation. I work closely with clients and functional consultants, and I mentor junior team members along the way.</p>
+        </div>
+        <aside class="panel facts" aria-label="At a glance">
+          <div><span>Based in</span><strong>Rawalpindi, Pakistan</strong></div>
+          <div><span>Current role</span><strong>Senior Consultant, Skysoft Connections</strong></div>
+          <div><span>Focus</span><strong>CRM, Power Platform, and integrations</strong></div>
+          <div><span>Also</span><strong>Mentoring junior consultants</strong></div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section id="skills">
-    <h2>Technical skills</h2>
-    <div class="skills">
-      <div class="card"><h3>CRM platform</h3><div class="chips">
-        <span class="chip">Dynamics 365 Sales</span><span class="chip">Customer Service</span><span class="chip">Dataverse</span><span class="chip">Security Roles</span><span class="chip">Business Rules</span><span class="chip">Forms &amp; Views</span><span class="chip">Dashboards</span></div></div>
-      <div class="card"><h3>Development</h3><div class="chips">
-        <span class="chip">C# Plugins</span><span class="chip">Custom Workflow Activities</span><span class="chip">JavaScript</span><span class="chip">.NET Framework</span><span class="chip">Visual Studio</span><span class="chip">XRM Tooling</span></div></div>
-      <div class="card"><h3>Power Platform</h3><div class="chips">
-        <span class="chip">Power Automate</span><span class="chip">Cloud Flows</span><span class="chip">Model-driven Apps</span><span class="chip">Power Apps</span><span class="chip">Business Process Automation</span></div></div>
-      <div class="card"><h3>AI, Copilot &amp; automation</h3><div class="chips">
-        <span class="chip">Copilot Studio</span><span class="chip">Copilot Agents</span><span class="chip">AI Lead Management</span><span class="chip">Prompt Design</span><span class="chip">n8n</span><span class="chip">API Orchestration</span></div></div>
-      <div class="card"><h3>Integration &amp; data</h3><div class="chips">
-        <span class="chip">Web API (REST/OData)</span><span class="chip">SSRS Reporting</span><span class="chip">SSIS</span><span class="chip">Data Migration</span><span class="chip">Third-party Integrations</span></div></div>
-      <div class="card"><h3>Database &amp; tools</h3><div class="chips">
-        <span class="chip">SQL Server</span><span class="chip">FetchXML</span><span class="chip">Managed &amp; Unmanaged Solutions</span><span class="chip">Azure AD App Registrations</span><span class="chip">Shopify</span></div></div>
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="idx">02</p>
+        <div>
+          <h2>Selected client work</h2>
+          <p>Shown by sector. Client names stay private, the way delivery work is presented for outside clients.</p>
+        </div>
+      </div>
+      <div class="cases">
+        <article class="case featured">
+          <div class="case-media">
+            <img src="assets/project-real-estate.jpg" alt="Modern residential tower and glass lobby at dusk" width="1600" height="900">
+            <span class="pill">Real estate</span>
+          </div>
+          <div class="case-body">
+            <p class="case-kicker">CRM and ERP integration</p>
+            <h3>Real Estate Management</h3>
+            <ul>
+              <li>Extended Dynamics 365 to manage property, lease and maintenance contracts.</li>
+              <li>Automated monthly payment processing for active contracts.</li>
+              <li>Pushed CRM invoices to an ERP and synced payment status back to CRM automatically.</li>
+              <li>Built plugins, workflows, custom actions, web resources and Web APIs.</li>
+              <li>Developed SSIS packages for bulk data import and synchronization.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-media">
+            <img src="assets/project-service.jpg" alt="Customer operations desk with analytics screens" width="1600" height="900">
+            <span class="pill">Customer service</span>
+          </div>
+          <div class="case-body">
+            <p class="case-kicker">AI and customer service</p>
+            <h3>Customer Service Automation with AI</h3>
+            <ul>
+              <li>AI-driven triage of incoming emails in the Customer Service module.</li>
+              <li>Automatic case creation when customer-affecting issues are detected.</li>
+              <li>AI-assisted opportunity creation from emails, linking service cases to the sales pipeline.</li>
+              <li>Faster responses through automated case routing and opportunity tracking.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-media">
+            <img src="assets/project-integration.jpg" alt="Connected glass office buildings at night" width="1600" height="900">
+            <span class="pill">Digital capture</span>
+          </div>
+          <div class="case-body">
+            <p class="case-kicker">Integration</p>
+            <h3>Third-Party Integration and Lead Management</h3>
+            <ul>
+              <li>Website form submissions create Leads in CRM automatically.</li>
+              <li>Automated flow promotes qualified Leads to Opportunities.</li>
+              <li>Customer Service enhancements for post-sale support and service requests.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="case wide">
+          <div class="case-media">
+            <img src="assets/project-leads.jpg" alt="Quiet meeting room overlooking a city, set for a sales conversation" width="1600" height="900">
+            <span class="pill">Sales</span>
+          </div>
+          <div class="case-body">
+            <p class="case-kicker">AI and sales</p>
+            <h3>AI-Based Lead Management</h3>
+            <ul>
+              <li>Implemented AI-driven lead management inside Dynamics 365 to improve sales efficiency.</li>
+              <li>Improved lead scoring, prioritization and follow-up with intelligent automation.</li>
+              <li>Raised sales productivity with smarter lead insights and automated routing.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="experience">
-    <h2>Experience</h2>
-    <div class="timeline">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="idx">03</p>
+        <div>
+          <h2>Experience</h2>
+          <p>Delivery, client advisory, and hands-on Dynamics 365 build work.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <div>
+            <p class="when">Apr 2026 – Present</p>
+            <span class="now">Now</span>
+          </div>
+          <div>
+            <h3>Senior Dynamics 365 CRM Consultant</h3>
+            <p class="co">Skysoft Connections, Islamabad</p>
+            <ul>
+              <li>Manage Dynamics CRM implementation projects to deliver on time, within budget and to client requirements.</li>
+              <li>Act as a trusted advisor on Dynamics CRM and related technologies, building long-term client relationships.</li>
+              <li>Customize Dynamics 365 and build C# plugins and JavaScript to fit client needs.</li>
+              <li>Integrate CRM with SSRS reporting, the Web API and Power Automate; automate processes with cloud flows.</li>
+              <li>Implement Microsoft Copilot Agents for AI-assisted lead management, customer interactions and internal workflows.</li>
+              <li>Orchestrate APIs, CRM data and third-party services with Power Platform and n8n.</li>
+              <li>Manage deployments and post-production support across development, UAT and production.</li>
+              <li>Mentor junior consultants.</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="card job now">
-        <header><div><h3>Senior Dynamics 365 CRM Consultant</h3><div class="co">Skysoft Connections, Islamabad</div></div><div class="when">Apr 2026 – Present</div></header>
-        <ul>
-          <li>Manage Dynamics CRM implementation projects to deliver on time, within budget and to client requirements.</li>
-          <li>Act as a trusted advisor on Dynamics CRM and related technologies, building long-term client relationships.</li>
-          <li>Customize Dynamics 365 and build C# plugins and JavaScript to fit client needs.</li>
-          <li>Integrate CRM with SSRS reporting, the Web API and Power Automate; automate processes with cloud flows.</li>
-          <li>Implement Microsoft Copilot Agents for AI-assisted lead management, customer interactions and internal workflows.</li>
-          <li>Orchestrate APIs, CRM data and third-party services with Power Platform and n8n.</li>
-          <li>Manage deployments and post-production support across development, UAT and production.</li>
-          <li>Mentor junior consultants.</li>
-        </ul>
-      </article>
+        <article class="job">
+          <p class="when">Apr 2024 – Mar 2026</p>
+          <div>
+            <h3>Associate Dynamics CRM Consultant</h3>
+            <p class="co">Skysoft Connections, Islamabad</p>
+            <ul>
+              <li>Customized Dynamics CRM to align with client needs and optimize functionality.</li>
+              <li>Handled customizations, integrations and data migration.</li>
+              <li>Provided technical support to clients after go-live.</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="card job">
-        <header><div><h3>Associate Dynamics CRM Consultant</h3><div class="co">Skysoft Connections, Islamabad</div></div><div class="when">Apr 2024 – Mar 2026</div></header>
-        <ul>
-          <li>Customized Dynamics CRM to align with client needs and optimize functionality.</li>
-          <li>Handled customizations, integrations and data migration.</li>
-          <li>Provided technical support to clients after go-live.</li>
-        </ul>
-      </article>
+        <article class="job">
+          <p class="when">Jan 2024 – Mar 2024</p>
+          <div>
+            <h3>Junior Dynamics CRM Consultant</h3>
+            <p class="co">Skysoft Connections, Islamabad</p>
+            <ul>
+              <li>Built hands-on skills in Power Platform, plugins, Power Automate, C# and JavaScript.</li>
+              <li>Worked with senior consultants on Dynamics CRM setup, supported SSRS reporting and CRM configuration.</li>
+              <li>Took part in client meetings and project tasks.</li>
+            </ul>
+          </div>
+        </article>
 
-      <article class="card job">
-        <header><div><h3>Junior Dynamics CRM Consultant</h3><div class="co">Skysoft Connections, Islamabad</div></div><div class="when">Jan 2024 – Mar 2024</div></header>
-        <ul>
-          <li>Built hands-on skills in Power Platform, plugins, Power Automate, C# and JavaScript.</li>
-          <li>Worked with senior consultants on Dynamics CRM setup, supported SSRS reporting and CRM configuration.</li>
-          <li>Took part in client meetings and project tasks.</li>
-        </ul>
-      </article>
-
-      <article class="card job">
-        <header><div><h3>Shopify Developer</h3><div class="co">Wassup, Islamabad</div></div><div class="when">Sep 2022 – Feb 2024</div></header>
-        <p>Built and customized Shopify stores, supporting e-commerce customization and customer service needs.</p>
-      </article>
-
+        <article class="job">
+          <p class="when">Sep 2022 – Feb 2024</p>
+          <div>
+            <h3>Shopify Developer</h3>
+            <p class="co">Wassup, Islamabad</p>
+            <p>Built and customized Shopify stores, supporting e-commerce customization and customer service needs.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="projects">
-    <h2>Featured projects</h2>
-    <div class="projects">
-
-      <article class="card proj">
-        <span class="tag">CRM &amp; ERP integration</span>
-        <h3>Real Estate Management</h3>
-        <ul>
-          <li>Extended Dynamics 365 to manage property, lease and maintenance contracts.</li>
-          <li>Automated monthly payment processing for active contracts.</li>
-          <li>Pushed CRM invoices to an ERP and synced payment status back to CRM automatically.</li>
-          <li>Built plugins, workflows, custom actions, web resources and Web APIs.</li>
-          <li>Developed SSIS packages for bulk data import and synchronization.</li>
-        </ul>
-      </article>
-
-      <article class="card proj">
-        <span class="tag">AI &amp; Customer Service</span>
-        <h3>Customer Service Automation with AI</h3>
-        <ul>
-          <li>AI-driven triage of incoming emails in the Customer Service module.</li>
-          <li>Automatic case creation when customer-affecting issues are detected.</li>
-          <li>AI-assisted opportunity creation from emails, linking service cases to the sales pipeline.</li>
-          <li>Faster responses through automated case routing and opportunity tracking.</li>
-        </ul>
-      </article>
-
-      <article class="card proj">
-        <span class="tag">Integration</span>
-        <h3>Third-Party Integration &amp; Lead Management</h3>
-        <ul>
-          <li>Website form submissions create Leads in CRM automatically.</li>
-          <li>Automated flow promotes qualified Leads to Opportunities.</li>
-          <li>Customer Service enhancements for post-sale support and service requests.</li>
-        </ul>
-      </article>
-
-      <article class="card proj">
-        <span class="tag">AI &amp; Sales</span>
-        <h3>AI-Based Lead Management</h3>
-        <ul>
-          <li>Implemented AI-driven lead management inside Dynamics 365 to improve sales efficiency.</li>
-          <li>Improved lead scoring, prioritization and follow-up with intelligent automation.</li>
-          <li>Raised sales productivity with smarter lead insights and automated routing.</li>
-        </ul>
-      </article>
-
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="idx">04</p>
+        <div>
+          <h2>Technical skills</h2>
+          <p>The stack behind the client work: platform, code, automation, and data.</p>
+        </div>
+      </div>
+      <div class="skills">
+        <article class="panel skill">
+          <h3>CRM platform</h3>
+          <div class="chips">
+            <span class="chip">Dynamics 365 Sales</span>
+            <span class="chip">Customer Service</span>
+            <span class="chip">Dataverse</span>
+            <span class="chip">Security Roles</span>
+            <span class="chip">Business Rules</span>
+            <span class="chip">Forms &amp; Views</span>
+            <span class="chip">Dashboards</span>
+          </div>
+        </article>
+        <article class="panel skill">
+          <h3>Development</h3>
+          <div class="chips">
+            <span class="chip">C# Plugins</span>
+            <span class="chip">Custom Workflow Activities</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">.NET Framework</span>
+            <span class="chip">Visual Studio</span>
+            <span class="chip">XRM Tooling</span>
+          </div>
+        </article>
+        <article class="panel skill">
+          <h3>Power Platform</h3>
+          <div class="chips">
+            <span class="chip">Power Automate</span>
+            <span class="chip">Cloud Flows</span>
+            <span class="chip">Model-driven Apps</span>
+            <span class="chip">Power Apps</span>
+            <span class="chip">Business Process Automation</span>
+          </div>
+        </article>
+        <article class="panel skill">
+          <h3>AI, Copilot and automation</h3>
+          <div class="chips">
+            <span class="chip">Copilot Studio</span>
+            <span class="chip">Copilot Agents</span>
+            <span class="chip">AI Lead Management</span>
+            <span class="chip">Prompt Design</span>
+            <span class="chip">n8n</span>
+            <span class="chip">API Orchestration</span>
+          </div>
+        </article>
+        <article class="panel skill">
+          <h3>Integration and data</h3>
+          <div class="chips">
+            <span class="chip">Web API (REST/OData)</span>
+            <span class="chip">SSRS Reporting</span>
+            <span class="chip">SSIS</span>
+            <span class="chip">Data Migration</span>
+            <span class="chip">Third-party Integrations</span>
+          </div>
+        </article>
+        <article class="panel skill">
+          <h3>Database and tools</h3>
+          <div class="chips">
+            <span class="chip">SQL Server</span>
+            <span class="chip">FetchXML</span>
+            <span class="chip">Managed &amp; Unmanaged Solutions</span>
+            <span class="chip">Azure AD App Registrations</span>
+            <span class="chip">Shopify</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="education">
-    <h2>Education</h2>
-    <div class="edu">
-      <div class="card"><h3>Bachelor of Computer Science</h3><p>Barani Institute of Information Technology, Rawalpindi</p><p>2016 – 2021</p></div>
-      <div class="card"><h3>Intermediate</h3><p>Punjab Group of Colleges</p><p>2014 – 2016</p></div>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="idx">05</p>
+        <div>
+          <h2>Education</h2>
+        </div>
+      </div>
+      <div class="edu">
+        <article class="panel">
+          <h3>Bachelor of Computer Science</h3>
+          <p>Barani Institute of Information Technology, Rawalpindi</p>
+          <p>2016 – 2021</p>
+        </article>
+        <article class="panel">
+          <h3>Intermediate</h3>
+          <p>Punjab Group of Colleges</p>
+          <p>2014 – 2016</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="cta">
-    <h2>Let's work together</h2>
-    <p>Need a Dynamics 365 consultant or Power Platform developer? Send me a message.</p>
-    <div class="row">
-      <a class="btn" href="mailto:muhammadzeeshan084@gmail.com">Send an email</a>
-      <a class="btn alt" href="https://www.linkedin.com/in/muhammad-zeeshan-23a11a138/" target="_blank" rel="noopener">View LinkedIn</a>
-      <a class="btn alt" href="tel:+923495774771">Call +92 349 5774771</a>
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-band">
+        <div>
+          <p class="kicker" style="color:#e2b97a">Contact</p>
+          <h2>Let’s work together</h2>
+          <p class="lede">Need a Dynamics 365 consultant or Power Platform developer? Send a note, or reach me on LinkedIn.</p>
+          <div class="band-actions">
+            <a class="btn btn-primary" href="mailto:muhammadzeeshan084@gmail.com">Send an email</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammad-zeeshan-23a11a138/" target="_blank" rel="noopener">View LinkedIn</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <a href="mailto:muhammadzeeshan084@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span><small>Email</small>muhammadzeeshan084@gmail.com</span>
+          </a>
+          <a href="tel:+923495774771">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            <span><small>Phone</small>+92 349 5774771</span>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-zeeshan-23a11a138/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-4.5M12 12.5c0-1.5 1.2-2.5 2.6-2.5 1.5 0 2.4 1 2.4 2.6V17"/></svg>
+            <span><small>LinkedIn</small>muhammad-zeeshan-23a11a138</span>
+          </a>
+          <a href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span><small>Location</small>Rawalpindi, Pakistan</span>
+          </a>
+        </div>
+      </div>
+      <footer>
+        <span>© 2026 Muhammad Zeeshan</span>
+        <span>Dynamics 365 CRM · Power Platform</span>
+      </footer>
     </div>
   </section>
-
-  <footer>&copy; 2026 Muhammad Zeeshan. All rights reserved.</footer>
 </main>
-</div>
+<script>
+(function () {
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("site-nav");
+  if (!btn || !nav) return;
+  var label = btn.querySelector(".sr-only");
+  function setOpen(open) {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-lock", open);
+    if (label) label.textContent = open ? "Close menu" : "Open menu";
+  }
+  btn.addEventListener("click", function () {
+    setOpen(btn.getAttribute("aria-expanded") !== "true");
+  });
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setOpen(false); });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 860) setOpen(false);
+  });
+
+  var pairs = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')).map(function (link) {
+    var id = link.getAttribute("href").slice(1);
+    return { link: link, el: document.getElementById(id) };
+  }).filter(function (pair) { return pair.el; });
+
+  function mark() {
+    var current = null;
+    pairs.forEach(function (pair) {
+      if (pair.el.getBoundingClientRect().top <= 130) current = pair;
+    });
+    pairs.forEach(function (pair) {
+      pair.link.classList.toggle("is-active", pair === current);
+    });
+  }
+  document.addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+</script>
 </body>
 </html>
